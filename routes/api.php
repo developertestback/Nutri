@@ -8,6 +8,7 @@ use App\Http\Controllers\Api\Workout_Routine_Controller;
 use App\Http\Controllers\Api\RepetitionController;
 use App\Http\Controllers\Api\Exercise_Muscle_Controller;
 use App\Http\Controllers\Api\Exercise_Controller;
+use App\Http\Controllers\Api\NutrihavenExerciseController;
 use App\Http\Controllers\Api\User_Workout_Controller;
 use App\Http\Controllers\Api\Tag;
 
@@ -27,8 +28,8 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::get('/videos', [DataController::class, 'workout_videos']);
     Route::get('/category', [DataController::class, 'category']);
     Route::get('/muscle', [DataController::class, 'muscle']);
-    Route::get('/nutriheaven-exercise', [DataController::class, 'nutriheaven_exercise']);
-
+    
+    Route::resource('/nutrihaven-exercises', NutrihavenExerciseController::class);
 
     Route::post('/post-workout-routine', [Workout_Routine_Controller::class, 'store_routine']);
     Route::post('/post-repetition', [RepetitionController::class, 'store_repetition']);

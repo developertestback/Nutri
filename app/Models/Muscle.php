@@ -13,4 +13,16 @@ class Muscle extends Model
         'muscle_name',
         'muscle_image',
     ];
+
+    public function exercises()
+    {
+        return $this->belongsToMany(Nutrihaven_Exercise::class, 'exercise_muscle', 'exercise_muscle_muscle_id', 'exercise_muscle_exercise_id');
+    }
+
+    public static function searchByExercise($exerciseName)
+    {
+        return self::whereHas('exercises', function ($query) use ($exerciseName) {
+            $query->where('nutrihaven_exercise_name', 'like', '%' . $exerciseName . '%');
+        })->get();
+    }
 }
